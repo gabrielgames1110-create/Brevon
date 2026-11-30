@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f1e1b"/><text x="50" y="60" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#ece3d3">B</text><rect x="30" y="68" width="40" height="3" fill="#d4b483"/></svg></template>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/classical-eadd1d40-b65a-428b-9b7f-1aae8fed5d4d/styles.css">
+<script src="_ds/classical-eadd1d40-b65a-428b-9b7f-1aae8fed5d4d/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap">
+<style>:root{--color-bg:#1f1e1b;--color-surface:#2a2925;--color-text:#ece3d3;--color-accent:#d4b483;--color-divider:rgba(236,227,211,.14);--color-neutral-100:#2a2925;--color-neutral-200:#34322e;--color-neutral-300:#45423c;--color-neutral-400:#5c5850;--color-neutral-500:#7a756b;--color-neutral-600:#9a948a;--color-neutral-700:#b8b1a5;--color-neutral-800:#d3ccbf;--color-neutral-900:#ece3d3;--color-accent-100:#3a3123;--color-accent-200:#4d402b;--color-accent-300:#6e5a3a;--color-accent-400:#a68a5c;--color-accent-500:#d4b483;--color-accent-600:#dcc196;--color-accent-700:#e3cda7;--color-accent-800:#ecdcc0;--color-accent-900:#f5ecdc;--font-heading:"Jost",system-ui,sans-serif;--font-body:"Manrope",system-ui,sans-serif}body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);color-scheme:dark}select option{background:#2a2925;color:#ece3d3}a{color:var(--color-accent-700);text-decoration:none;border-bottom:1px solid var(--color-accent-300)}a:hover{color:var(--color-accent-900);border-bottom-color:var(--color-accent)}</style>
+</helmet>
+<div style="max-width:1040px;margin:0 auto;padding:var(--space-8,48px) var(--space-6,32px);display:flex;flex-direction:column;gap:var(--space-6,32px)">
+  <nav style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:6px;width:max-content">
+      <span style="font-family:var(--font-heading);font-weight:400;font-size:30px;letter-spacing:.06em;line-height:1">BRÉVON</span>
+      <svg viewBox="0 0 160 10" preserveAspectRatio="none" style="width:calc(100% + 28px);height:8px;margin-top:2px"><path d="M2 6.5 C40 5.6 90 4.6 158 3.2 L158 7.4 C90 7.6 40 7.6 2 7.2 Z" fill="#d4b483"></path></svg>
+    </div>
+    <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-700)">Ferramenta de prospecção</span>
+  </nav>
+  <header style="display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--color-divider);padding-bottom:var(--space-5,24px)">
+    <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700);font-feature-settings:'tnum'">Prospecção · {{ total }} leads · {{ aguardando }} aguardando · {{ positivos }} positivos · {{ fechados }} fechados</div>
+    <h1 style="font-family:var(--font-heading);font-weight:300;font-size:52px;line-height:1.05;margin:0;letter-spacing:.01em">Possíveis clientes</h1>
+  </header>
+
+  <form onSubmit="{{ add }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-4,16px);align-items:end">
+    <div class="field" style="display:flex;flex-direction:column;gap:6px"><label>Estabelecimento</label><input class="input" name="nome" placeholder="Nome" required="required"></div>
+    <div class="field" style="display:flex;flex-direction:column;gap:6px"><label>Número</label><input class="input" name="numero" placeholder="(11) 99999-9999"></div>
+    <div class="field" style="display:flex;flex-direction:column;gap:6px"><label>Instagram</label><input class="input" name="instagram" placeholder="@perfil"></div>
+    <div class="field" style="display:flex;flex-direction:column;gap:6px"><label>Categoria</label>
+      <select class="input" name="categoria">
+        <option value="barbearias">Barbearias</option>
+        <option value="unhas">Unhas</option>
+        <option value="cabelo">Cabelo</option>
+        <option value="cilios">Cílios</option>
+        <option value="sobrancelha">Sobrancelha</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Adicionar lead</button>
+  </form>
+
+  <div style="display:flex;flex-wrap:wrap;gap:var(--space-4,16px);align-items:center;justify-content:space-between;border-top:1px solid var(--color-divider);padding-top:var(--space-5,24px)">
+    <div style="display:flex;flex-wrap:wrap;gap:4px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+        <button type="button" onClick="{{ t.select }}" style="{{ t.style }}">{{ t.label }} <span style="font-feature-settings:'tnum';opacity:.7">{{ t.count }}</span></button>
+      </sc-for>
+    </div>
+    <input class="input" placeholder="Buscar…" value="{{ q }}" onChange="{{ setQ }}" style="max-width:220px">
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:calc(-1 * var(--space-4,16px))">
+    <sc-for list="{{ statusTabs }}" as="t" hint-placeholder-count="7">
+      <button type="button" onClick="{{ t.select }}" style="{{ t.style }}">{{ t.label }} <span style="font-feature-settings:'tnum';opacity:.7">{{ t.count }}</span></button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+    <p style="font-style:italic;color:var(--color-neutral-600);margin:0;padding:var(--space-6,32px) 0;text-align:center">Nenhum lead aqui ainda.</p>
+  </sc-if>
+
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+    <section style="display:flex;flex-direction:column;gap:var(--space-3,12px)">
+      <h2 style="font-family:var(--font-heading);font-weight:500;font-size:28px;margin:0;display:flex;gap:12px;align-items:baseline">{{ g.label }} <span style="font-size:15px;color:var(--color-accent-700);font-feature-settings:'tnum'">{{ g.count }}</span></h2>
+      <table class="table" style="width:100%">
+        <thead><tr><th style="text-align:left">Estabelecimento</th><th style="text-align:left">Contato</th><th style="text-align:left;width:200px">Status</th><th style="width:40px"></th></tr></thead>
+        <tbody>
+          <sc-for list="{{ g.items }}" as="l" hint-placeholder-count="2">
+            <tr>
+              <td style="vertical-align:top"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--font-heading);font-size:19px">{{ l.nome }}</span><sc-if value="{{ l.obs }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-style:italic;color:var(--color-neutral-700);border-left:1px solid var(--color-accent-300);padding-left:8px;max-width:420px;text-wrap:pretty">{{ l.obs }}</span></sc-if><textarea class="input" rows="2" placeholder="Anotações: o que respondeu, próximo passo…" value="{{ l.nota }}" onChange="{{ l.setNota }}" style="font-size:14px;max-width:420px;resize:vertical;margin-top:4px"></textarea></div></td>
+              <td style="vertical-align:top"><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><a href="{{ l.wa }}" target="_blank" style="font-feature-settings:'tnum';white-space:nowrap">{{ l.numero }}</a><a href="{{ l.ig }}" target="_blank" style="word-break:break-all">{{ l.instagram }}</a></div></td>
+              <td style="vertical-align:top"><div style="display:flex;flex-direction:column;gap:6px">
+                <select class="input" value="{{ l.status }}" onChange="{{ l.setStatus }}" style="{{ l.statusStyle }}">
+                  <option value="nao">Não contatado</option>
+                  <option value="aguardando">Aguardando resposta</option>
+                  <option value="positivo">Positivo</option>
+                  <option value="neutro">Neutro / pensando</option>
+                  <option value="negativo">Negativo</option>
+                  <option value="fechado">Fechado</option>
+                </select>
+                <label style="display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--color-neutral-700)">Último contato<input class="input" type="date" value="{{ l.data }}" onChange="{{ l.setData }}" style="font-size:14px;padding:4px 8px"></label>
+              </div></td>
+              <td><button class="btn btn-ghost btn-icon" type="button" title="Remover" onClick="{{ l.remove }}">×</button></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CATS = [['barbearias','Barbearias'],['unhas','Unhas'],['cabelo','Cabelo'],['cilios','Cílios'],['sobrancelha','Sobrancelha']];
+const SEED = [
+  { id: 'u1', categoria: 'unhas', nome: 'Andriely Siane | Nail Designer - V.A', numero: '(51) 99522-1630', instagram: '@nailsbyandrielys' },
+  { id: 'u2', categoria: 'unhas', nome: 'Mada | Esmaltação em Gel | Cursos | Venâncio Aires', numero: '(51) 9907-7937', instagram: '@madanaildesigner__' },
+  { id: 'u3', categoria: 'unhas', nome: '𝙶𝚞𝚛𝚒𝚊 𝚍𝚊𝚜 𝚞𝚗𝚑𝚊𝚜 ✨🧚🏻‍♀️ | 𝙽𝙰𝙸𝙻 𝚂𝚃𝚄𝙳𝙸𝙾', numero: '(51) 99903-4625', instagram: '@nailsbyvilela' },
+  { id: 'u4', categoria: 'unhas', nome: 'LETÍCIA COSTA | NAIL DESIGNER', numero: '(51) 99635-7712', instagram: '@leticiacosta_naildesigner', obs: 'Já tem agenda online, porém achei interessante a gente divulgar ainda para ela, por conta de o nosso site ser algo mais completo e conseguir entregar mais informações sobre ela.' },
+  { id: 'u5', categoria: 'unhas', nome: 'ÉRICA RIBEIRO | NAIL DESIGNER VENÂNCIO AIRES', numero: '(51) 99693-3676', instagram: '@ericaribeiro_nailss' },
+  { id: 'u6', categoria: 'unhas', nome: 'Esmalteria Jéssica Santos', numero: '(51) 9816-8591', instagram: '@jessicasantosesmalteria' },
+  { id: 'u7', categoria: 'unhas', nome: 'DÉIA KOCHENBORGER | Instrutora Azzio', numero: '(51) 99693-9672', instagram: '@deiaunhasepeliculas' },
+  { id: 'u8', categoria: 'unhas', nome: 'Alongamento de unha/Blindagem Fiber/Esmaltação/Venâncio Aires', numero: '(51) 99707-1850', instagram: '@andreiahining' },
+  { id: 'u9', categoria: 'unhas', nome: 'CARLA VENANCIO', numero: '(73) 99980-6079', instagram: '@carla_venancionails' },
+  { id: 'u10', categoria: 'unhas', nome: 'Studio de unhas | Eduarda Lenhart', numero: '(51) 98903-7762', instagram: '@studioeduardalenhart' },
+  { id: 'u11', categoria: 'unhas', nome: 'Gislaine Santos - Podologa', numero: '(51) 99620-7306', instagram: '@atelierbelasunhas.gislaine' },
+  { id: 'u12', categoria: 'unhas', nome: 'Denise Ourique | unhas', numero: '(51) 99591-9021', instagram: '@ouriquedenise' },
+  { id: 'u13', categoria: 'unhas', nome: 'Centro de Beleza Lilian La Belle (Lili Plates)', numero: '(51) 99875-9744', instagram: '@centrodebelezalilianlabelle', obs: 'Também faz design de sobrancelha. Já tem agenda online (tuaagenda.app).' },
+  { id: 'u14', categoria: 'unhas', nome: 'Studio Cátia Cibele | Nail Designer', numero: '', instagram: '@catiacibeleunhas', obs: 'Número não aparece no perfil — WhatsApp via link: wa.me/message/ZPYDM7GHTTLEF1. Agenda fechada.' },
+  { id: 'u15', categoria: 'unhas', nome: 'Elisandra Kern | Esmalteria', numero: '(51) 99326-559', instagram: '@elisandrakern.unhas', obs: 'Work Center Sala 605. Número veio do link do WhatsApp com um dígito a menos — confirmar.' },
+  { id: 's1', categoria: 'sobrancelha', nome: 'Espaço Larissa Stahl', numero: '(51) 99396-1386', instagram: '@larissa_micropigmentadora', obs: 'Também faz depilação e remoção a laser. Osvaldo Aranha, 1367, Venâncio Aires.' },
+  { id: 'h1', categoria: 'cabelo', nome: 'AC Espaço De Beleza / Venâncio Aires RS', numero: '(51) 99781-0514', instagram: '@alexandramakehair', obs: 'Salão completo: mechas, coloração, cortes, pé e mão, sobrancelhas e maquiagem.' },
+  { id: 'u16', categoria: 'unhas', nome: 'Daia Nails designer♡', numero: '(51) 99877-6391', instagram: '@sehn_daia', obs: 'Agenda fechada. Cipriano, Vera Cruz/RS.' },
+  { id: 'u17', categoria: 'unhas', nome: 'Dani Winck Nails', numero: '(51) 99228-5043', instagram: '@daniwinck.nails', obs: 'Rua Osvaldo Aranha, centro.' },
+  { id: 'h2', categoria: 'cabelo', nome: 'Afrodite Closet & Studio | Moda e Beleza', numero: '(51) 99503-6530', instagram: '@byafroditte_', obs: 'Moda, unhas, cílios, sobrancelhas e cabelos. Aurino Guterres de Carvalho, 2827, Venâncio Aires. Agenda via bio.site/byafroditte_.' },
+  { id: 'c2', categoria: 'cilios', nome: 'Maristela Ferreira | Lash Designer', numero: '(51) 9569-4358', instagram: '@maristelaferreira_cilios', obs: 'Também faz sobrancelhas. Número do link do WhatsApp com um dígito a menos — confirmar.' },
+  { id: 'b1', categoria: 'barbearias', nome: 'CASA GARDEN', numero: '(51) 99763-0051', instagram: '@casagarden.va', obs: 'Nail & Barber. Já tem agenda online (casagardenbarber.tuaagenda.app). Aurino Guterres de Carvalho, 2964, Bela Vista, Venâncio Aires.' },
+  { id: 'h3', categoria: 'cabelo', nome: 'Confraria do Cabelo', numero: '(51) 99910-4230', instagram: '@confraria_do_cabelo', obs: 'Fixo: (51) 3741-7759. Unhas com @julialandim_nails.' },
+  { id: 'h4', categoria: 'cabelo', nome: 'JOSIANI LUZ | ESPECIALISTA EM PENTEADOS, CORTE E COR', numero: '(51) 9616-5509', instagram: '@josianiluz', obs: 'Número com um dígito a menos — confirmar. Perfil verificado, 84,5 mil seguidores. Atende noivas por todo o BR e vende cursos (Hotmart).' },
+  { id: 'h5', categoria: 'cabelo', nome: 'Criare Cabelos & Co.', numero: '(51) 99570-0860', instagram: '@criarecabeloseco', obs: 'Visagismo. Agenda com Felipe. Rua Barão do Triunfo, 797, Venâncio Aires.' },
+  { id: 'b2', categoria: 'barbearias', nome: 'BARBARUS', numero: '(51) 3741-6338', instagram: '@barbarus.barber', obs: 'Telefone fixo. Já tem agenda online (barbarusga.tuaagenda.app). Salão: @barbarus.hair. Rua Carlos Wagner, 1671, Venâncio Aires.' },
+  { id: 'b3', categoria: 'barbearias', nome: 'Barbearia Souza — Mateus Souza / Venâncio Aires', numero: '(51) 99224-9803', instagram: '@barbearia_souza__', obs: 'Cabelo, barba, sobrancelha, nevou, luzes, depilação nariz e orelha, pigmentação.' },
+  { id: 'b4', categoria: 'barbearias', nome: 'Coletivo Barbearia', numero: '(51) 99521-4987', instagram: '@coletivobarbearia', obs: 'Barbeiros: @ivanlucases e @ocris_du_corte. Já tem agendamento online (barb.page.link/9ZBd1). Rua Tira-Dentes 573, Venâncio Aires.' },
+  { id: 'b5', categoria: 'barbearias', nome: 'Barbearia Santa Barba', numero: '(51) 99424-4395', instagram: '@santabarbava', obs: 'Barbearia e visagismo. Mais de 30 anos de experiência (desde 1992).' },
+  { id: 'b6', categoria: 'barbearias', nome: 'Tribo da Barba', numero: '(51) 99812-3593', instagram: '@tribo_da_barba', obs: 'Barbeiro: @eduardo_duda_santos. Já tem agenda online (sites.appbarber.com.br/tribodabarba-eeqk).' },
+  { id: 'b7', categoria: 'barbearias', nome: 'Santos Barbearia', numero: '(51) 99190-1172', instagram: '@santosbarbeariaa_', obs: 'Barba, cabelo e bigode. Venâncio Aires. Perfil pequeno (257 seguidores).' },
+  { id: 'b8', categoria: 'barbearias', nome: 'Barão Barbearia', numero: '(51) 99990-7106', instagram: '@barao_barbearia_va', obs: 'Fundador: @anderson_kretschmer. Aberta em 2024. Rua Barão do Triunfo, 0255, Aviação, Venâncio Aires.' },
+  { id: 'b9', categoria: 'barbearias', nome: 'Barbearia 7 de Setembro — Diogo Barbeiro', numero: '(51) 99302-6592', instagram: '@barbearia7desetembro_86', obs: 'Atende por ordem de chegada (sem agenda). Rua 7 de Setembro, 2727.' },
+  { id: 'b10', categoria: 'barbearias', nome: 'Plaza Barbershop VA — Lucas Santos', numero: '(51) 99772-2776', instagram: '@lucas_plaza_va', obs: 'Santa Tecla. Ter–Sáb 9–12h / 14–17h. Atende por ordem de chegada (sem agenda).' },
+  { id: 'b11', categoria: 'barbearias', nome: 'Stamp BarberShop', numero: '(51) 99733-7386', instagram: '@stamp_barbershop', obs: 'Barbeiro: @vini_bergenthal. Agendamento pelo WhatsApp. Voluntários da Pátria, 1440, Venâncio Aires.' },
+  { id: 'b12', categoria: 'barbearias', nome: 'Edipo Barber Box | Prótese Capilar', numero: '(51) 99722-4884', instagram: '@edipobarberbox', obs: 'Barbeiros: Édipo e GP. Especialista em prótese capilar; cortes masculinos e infantis. Rua Alceu dos Santos Costa 3175, Venâncio Aires.' },
+  { id: 'c1', categoria: 'cilios', nome: 'amanda wenzel | lash e nails designer', numero: '(51) 99364-6131', instagram: '@designer_amanda.wenzel', obs: 'Também faz sobrancelhas e unhas.' }
+];
+const KEY = 'leads-v1';
+const META_KEY = 'leads-meta-v1';
+const STATUS = [['nao','Não contatado'],['aguardando','Aguardando resposta'],['positivo','Positivo'],['neutro','Neutro / pensando'],['negativo','Negativo'],['fechado','Fechado']];
+const ST_BORDER = { nao: 'var(--color-neutral-300)', aguardando: 'var(--color-accent)', positivo: 'var(--color-accent-700)', neutro: 'var(--color-neutral-500)', negativo: 'var(--color-neutral-400)', fechado: 'var(--color-accent-900)' };
+class Component extends DCLogic {
+  state = { leads: this.load(), tab: 'todos', q: '', st: 'todos', meta: this.loadMeta() };
+  loadMeta() { try { return JSON.parse(localStorage.getItem(META_KEY)) || {}; } catch (e) { return {}; } }
+  setMeta(id, patch) {
+    const meta = { ...this.state.meta, [id]: { ...(this.state.meta[id] || {}), ...patch } };
+    this.setState({ meta }); localStorage.setItem(META_KEY, JSON.stringify(meta));
+  }
+  load() {
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) { const ids = new Set(s.map(l => l.id)); return [...s.map(l => ({ ...l, ...(SEED.find(x => x.id === l.id) || {}) })), ...SEED.filter(l => !ids.has(l.id))]; } } catch (e) {}
+    return [...SEED];
+  }
+  save(leads) { this.setState({ leads }); localStorage.setItem(KEY, JSON.stringify(leads)); }
+  renderVals() {
+    const { leads, tab, q, st, meta } = this.state;
+    const stOf = l => (meta[l.id] && meta[l.id].status) || 'nao';
+    const ql = q.trim().toLowerCase();
+    const match = l => !ql || [l.nome, l.numero, l.instagram].join(' ').toLowerCase().includes(ql);
+    const tabStyle = on => ({ fontFamily: 'var(--font-body)', fontSize: 15, padding: '6px 12px', background: 'transparent', cursor: 'pointer', color: on ? 'var(--color-accent-900)' : 'var(--color-text)', border: 'none', borderBottom: on ? '2px solid var(--color-accent)' : '2px solid transparent', display: 'flex', gap: 6 });
+    const tabs = [['todos', 'Todos'], ...CATS].map(([id, label]) => ({
+      label, count: id === 'todos' ? leads.length : leads.filter(l => l.categoria === id).length,
+      style: tabStyle(tab === id), select: () => this.setState({ tab: id })
+    }));
+    const statusTabs = [['todos', 'Todos os status'], ...STATUS].map(([id, label]) => ({
+      label, count: id === 'todos' ? leads.length : leads.filter(l => stOf(l) === id).length,
+      style: { ...tabStyle(st === id), fontSize: 14, padding: '4px 10px' }, select: () => this.setState({ st: id })
+    }));
+    const groups = CATS.filter(([id]) => tab === 'todos' || tab === id).map(([id, label]) => {
+      const items = leads.filter(l => l.categoria === id && match(l) && (st === 'todos' || stOf(l) === st)).map(l => {
+        const m = meta[l.id] || {}; const status = stOf(l);
+        const digits = (l.numero || '').replace(/\D/g, '');
+        const handle = (l.instagram || '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '');
+        return { ...l, instagram: handle ? '@' + handle : '—', numero: l.numero || '—',
+          wa: digits ? 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits) : undefined,
+          ig: handle ? 'https://instagram.com/' + handle : undefined,
+          status, nota: m.nota || '', data: m.data || '',
+          statusStyle: { fontSize: 14, padding: '6px 8px', borderColor: ST_BORDER[status], borderWidth: status === 'nao' ? 1 : 2, background: status === 'fechado' ? 'var(--color-accent-100)' : 'transparent' },
+          setStatus: e => { const v = e.target.value; const p = { status: v }; if (v !== 'nao' && !m.data) p.data = new Date().toISOString().slice(0, 10); this.setMeta(l.id, p); },
+          setNota: e => this.setMeta(l.id, { nota: e.target.value }),
+          setData: e => this.setMeta(l.id, { data: e.target.value }),
+          remove: () => this.save(this.state.leads.filter(x => x.id !== l.id)) };
+      });
+      return { label, count: items.length, items };
+    }).filter(g => g.items.length);
+    return {
+      total: leads.length, tabs, statusTabs, groups,
+      aguardando: leads.filter(l => stOf(l) === 'aguardando').length,
+      positivos: leads.filter(l => stOf(l) === 'positivo').length,
+      fechados: leads.filter(l => stOf(l) === 'fechado').length, q, empty: groups.length === 0,
+      setQ: e => this.setState({ q: e.target.value }),
+      add: e => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const lead = { id: Date.now().toString(36), nome: f.get('nome').trim(), numero: f.get('numero').trim(), instagram: f.get('instagram').trim(), categoria: f.get('categoria') };
+        if (!lead.nome) return;
+        this.save([...this.state.leads, lead]);
+        e.target.reset();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
